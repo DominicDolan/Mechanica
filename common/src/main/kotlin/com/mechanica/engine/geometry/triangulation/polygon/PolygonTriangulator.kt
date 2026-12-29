@@ -82,8 +82,9 @@ abstract class PolygonTriangulator<N : TriangulatorNode>(path: Array<out Vector2
 
     private fun calculatePolygonArea(): Double {
         var totalArea = 0.0
-        for (i in 1 until vertices.size) {
-            if (i > 0) totalArea += calculateLineArea(vec(vertices[i - 1]), vec(vertices[i]))
+        for (i in vertices.indices) {
+            val next = vertices[vertices.indexLooped(i + 1)]
+            totalArea += calculateLineArea(vec(vertices[i]), vec(next))
         }
         return totalArea
     }
